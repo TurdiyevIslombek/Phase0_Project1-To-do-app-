@@ -20,7 +20,7 @@ def find_task(tasks, task_id):
 
 def mark_done(tasks, task_id):
     task = find_task(tasks, task_id)
-    if task == None:
+    if task is None:
         return False
     task['done'] = True
     return True
@@ -28,10 +28,10 @@ def mark_done(tasks, task_id):
 
 def delete_task(tasks, task_id):
     task = find_task(tasks, task_id)
-    if task == None:
+    if task is None:
         return None
     tasks.remove(task)
-    return tasks
+    return task
 
 def format_task(task):
     if task['done']:
