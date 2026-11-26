@@ -36,10 +36,10 @@ def main():
         except ValueError:
             print("Task id must be a number.")
             return
-        if mark_done(tasks, task_id) is False:
+        task = mark_done(tasks, task_id)
+        if task is False:
             print(f'No task with id {task_id}.')
             return
-        mark_done(tasks, task_id)
         save_tasks(DATA, tasks)
         print(f"Marked task {task_id} as done.")
 
